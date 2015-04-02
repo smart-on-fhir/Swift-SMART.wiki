@@ -1,12 +1,13 @@
 FHIR supports [extended operations](https://hl7-fhir.github.io/operations.html) on the RESTful API.
 The Swift framework supports these with the [FHIROperation](http://docs.smarthealthit.org/Swift-SMART/Classes/FHIROperation.html) class, which has a typealias to `$` for neat semantics.
 
+
 Usage
 -----
 
 To simply perform the `$everything` operation on an existing Patient resource you would do:
 
-```Swift
+```swift
 patient.perform($("everything")) { resource, error in
     println("-->  resource: \(resource), error: \(error)")
 }
