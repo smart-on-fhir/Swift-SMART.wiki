@@ -1,4 +1,4 @@
-![](assets/banner.png)
+![](wiki/assets/banner.png)
 
 Welcome to the Swift-SMART wiki!
 
