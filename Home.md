@@ -1,6 +1,9 @@
 ![](wiki/assets/banner.png)
 
-Welcome to the Swift-SMART programming guide!
+Swift-SMART is a full client implementation of the [🔥 **FHIR**](http://www.hl7.org/fhir/) specification written in Swift.
+
+It contains classes representing all default **profiles** (i.e. data models) and provides an implementation of _Client_ and _Server_ objects to communicate with a FHIR server.
+Authorization with servers protected by **OAuth2** is supported out of the box.
 
 - [Installation & Xcode Setup](Installation)
 - [Client Setup & Authorization](Client)
