@@ -1,8 +1,7 @@
 Welcome to the Swift-SMART wiki!
 
-1. Installation
-2. Xcode Setup
-3. Client
-4. Resources such as _Patient_
-5. Search
-6. [Operations]()
+1. [Installation & Xcode Setup](http://docs.smarthealthit.org/Swift-SMART/#installation)
+2. Client Basics
+3. Resource Usage
+4. Search
+5. [Operations](Operations)
