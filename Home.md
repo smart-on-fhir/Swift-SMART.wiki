@@ -1,6 +1,6 @@
 ![](wiki/assets/banner.png)
 
-Welcome to the Swift-SMART programming guide!
+Welcome to the Swift-SMART wiki!
 
 - [Installation & Xcode Setup](Installation)
 - [Client Setup & Authorization](Client)
