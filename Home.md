@@ -1,6 +1,6 @@
 ![](wiki/assets/banner.png)
 
-Swift-SMART is a full client implementation of the [🔥 **FHIR**](http://www.hl7.org/fhir/) specification written in Swift.
+Swift-SMART is a full client implementation of the [🔥**FHIR**](http://www.hl7.org/fhir/) specification written in Swift.
 
 It contains classes representing all default **profiles** (i.e. data models) and provides an implementation of _Client_ and _Server_ objects to communicate with a FHIR server.
 Authorization with servers protected by **OAuth2** is supported out of the box.
@@ -18,10 +18,12 @@ Other Resources
 - [Technical Documentation][docs] of classes, properties and methods
 - [Medication List][sample] sample app
 - [SMART on FHIR][smart] API documentation
+- [FHIR][] `DSTU 2` ballot version
 
 [docs]: http://docs.smarthealthit.org/Swift-SMART/
 [sample]: https://github.com/smart-on-fhir/SoF-MedList
 [smart]: http://docs.smarthealthit.org
+[fhir]: http://hl7.org/fhir/2015May/index.html
 
 
 QuickStart
