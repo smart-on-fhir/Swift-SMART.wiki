@@ -26,6 +26,13 @@ let json = NSJSONSerialization.JSONObjectWithData(data, options: nil, error: nil
 let contract = Contract(json: json)
 ```
 
+Equivalent to:
+
+```swift
+let path = NSBundle.mainBundle().pathForResource("contract", ofType: "json")!
+let contract = Contract.instantiateFromPath(path, error: nil)     // may be nil
+```
+
 #### Factory
 
 ```swift
