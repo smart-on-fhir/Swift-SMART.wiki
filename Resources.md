@@ -6,6 +6,52 @@ All classes are documented in the [technical documentation](http://docs.smarthea
         + [Resource](http://docs.smarthealthit.org/Swift-SMART/Classes/Resource.html), generated from the base resource profile
             * [DomainResource](http://docs.smarthealthit.org/Swift-SMART/Classes/DomainResource.html), generated from the domain resource profile
 
+
+Instantiation
+-------------
+
+You have several options to instantiate FHIR elements and resources.
+For now only JSON serialization is supported.
+
+These code examples assume a valid JSON file named `Contract.json` to be present in the App bundle.
+Error checking is omitted for readability purposes.
+
+#### Hardcoded
+
+```swift
+let url = NSBundle.mainBundle().URLForResource("contract", withExtension: "json")!
+let data = NSData(contentsOfURL: url)!
+let json = NSJSONSerialization.JSONObjectWithData(data, options: nil, error: nil) as! FHIRJSON
+
+let contract = Contract(json: json)
+```
+
+#### Factory
+
+```swift
+let url = NSBundle.mainBundle().URLForResource("Contract", withExtension: "json")!
+let data = NSData(contentsOfURL: url)!
+let json = NSJSONSerialization.JSONObjectWithData(data, options: nil, error: nil) as! FHIRJSON
+
+let contract = FHIRElement.instantiateFrom(json, owner: nil) as? Contract
+// equal to
+let type = json["resourceType"] as! String
+let contract = FHIRElement.factory(type, json: json, owner: nil)
+```
+
+#### NSBundle Extension
+
+This uses the factory methods shown above.
+
+```swift
+let contract = NSBundle.mainBundle().fhir_bundledResource("Contract") as? Contract
+```
+
+#### REST API
+
+See the `read` interaction below.
+
+
 Usage
 -----
 
@@ -37,15 +83,21 @@ TBD
 #### update
 
 ```swift
-let encounter = Encounter(...)
-encounter.create(server: smart.server) { error in
+let encounter = Encounter(...)      // must have _server assigned
+encounter.update() { error in
     // check error
 }
 ```
 
 #### delete
 
-TBD
+```swift
+let encounter = Encounter(...)      // must have _server assigned
+encounter.delete() { error in
+    // check error
+}
+```
+
 
 #### history
 
