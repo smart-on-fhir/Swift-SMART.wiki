@@ -49,20 +49,15 @@ smart.authorize() { patient, error in
         // report error
     }
     else {
-        MedicationPrescription.search(["patient": patient.id])
+        MedicationOrder.search(["patient": patient.id])
         .perform(smart.server) { bundle, error in
             if nil != error {
                 // report error
             }
             else {
-                var meds = [MedicationPrescription]()
-                if let entries = bundle?.entry {
-                    for entry in entries {
-                        if let med = entry.resource as? MedicationPrescription {
-                            meds.append(med)
-                        }
-                    }
-                }
+                let meds = bundle?.entry?
+                    .filter() { return $0.resource is MedicationOrder }
+                    .map() { return $0.resource as! MedicationOrder }
                 
                 // now `meds` holds all known patient prescriptions
             }

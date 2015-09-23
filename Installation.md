@@ -1,4 +1,5 @@
 Currently the best way to obtain the framework is via `git`.
+It is also [available as CocoaPod](https://cocoapods.org/pods/SMART).
 
 ### Via git
 

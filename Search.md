@@ -9,10 +9,10 @@ Searches are configured in a NoSQL-like approach proposed and used by [fhir.js](
 
 ### Configuration
 
-A search for all prescriptions for patient with a known id can be as simple as:
+A search for all medication orders for patient with a known id can be as simple as:
 
 ```swift
-let search = MedicationPrescription.search(["patient": id])
+let search = MedicationOrder.search(["patient": id])
 ```
 
 Searching for all male patients in the Boston area with the exact family name "Willis" would be achieved with:
@@ -54,15 +54,12 @@ search.perform(smart.server) { bundle, error in
         // there was an error
     }
     else {
-        var meds = [MedicationPrescription]()
-        if let entries = bundle?.entry {
-            for entry in entries {
-                if let med = entry.resource as? MedicationPrescription {
-                    meds.append(med)
-                }
-            }
-        }
-        // now `meds` contains all prescription resources
+        let bruces = bundle?.entry?
+            .filter() { return $0.resource is Patient }
+            .map() { return $0.resource as! Patient }
+            
+            // now `bruces` holds all known Patient resources
+            // named Bruce and born earlier than 1970
     }
 }
 ```

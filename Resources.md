@@ -65,12 +65,7 @@ Usage
 The [FHIR REST API](http://hl7-fhir.github.io/http.html) defines a set of logical interactions.
 These are all (to be) implemented as a class extension on [Resource](http://docs.smarthealthit.org/Swift-SMART/Extensions/Resource.html), at instance- or class-level, or are handled by the [Server](http://docs.smarthealthit.org/Swift-SMART/Classes/Server.html) instance the client is hanging on to.
 
-Currently, all server interactions use the JSON format.
-These interactions will all use the [Server's](http://docs.smarthealthit.org/Swift-SMART/Classes/Server.html) JSON methods:
-
-- `getJSON(path:callback:)`
-- `putJSON(path:body:callback:)`
-- `postJSON(path:body:callback:)`
+Currently, all server interactions use the JSON format by using the [Server's](http://docs.smarthealthit.org/Swift-SMART/Classes/Server.html) `performRequest*` methods.
 
 ### Instance Level
 
@@ -116,8 +111,8 @@ TBD
 #### create
 
 ```swift
-let prescription = MedicationPrescription(...)
-prescription.create(server: smart.server) { error in
+let order = MedicationOrder(...)
+order.create(server: smart.server) { error in
     // check error
 }
 ```
