@@ -1,8 +1,8 @@
 The embedded [Swift-FHIR](https://github.com/smart-on-fhir/Swift-FHIR) library contains classes for all base FHIR profiles.
 All classes are documented in the [technical documentation](http://docs.smarthealthit.org/Swift-SMART/), their inheritance graph usually is:
 
-- [FHIRElement](http://docs.smarthealthit.org/Swift-SMART/Classes/FHIRElement.html)
-    - [FHIRResource](http://docs.smarthealthit.org/Swift-SMART/Classes/FHIRResource.html)
+- [FHIRAbstractBase](http://docs.smarthealthit.org/Swift-SMART/Classes/FHIRAbstractBase.html)
+    - [FHIRAbstractResource](http://docs.smarthealthit.org/Swift-SMART/Classes/FHIRAbstractResource.html)
         + [Resource](http://docs.smarthealthit.org/Swift-SMART/Classes/Resource.html), generated from the base resource profile
             * [DomainResource](http://docs.smarthealthit.org/Swift-SMART/Classes/DomainResource.html), generated from the domain resource profile
 
@@ -19,18 +19,11 @@ Error checking is omitted for readability purposes.
 #### Hardcoded
 
 ```swift
-let url = NSBundle.mainBundle().URLForResource("contract", withExtension: "json")!
+let url = NSBundle.mainBundle().URLForResource("Contract", withExtension: "json")!
 let data = NSData(contentsOfURL: url)!
 let json = NSJSONSerialization.JSONObjectWithData(data, options: nil, error: nil) as! FHIRJSON
 
 let contract = Contract(json: json)
-```
-
-Equivalent to:
-
-```swift
-let path = NSBundle.mainBundle().pathForResource("contract", ofType: "json")!
-let contract = Contract.instantiateFromPath(path, error: nil)     // may be nil
 ```
 
 #### Factory
@@ -51,7 +44,7 @@ let contract = FHIRElement.factory(type, json: json, owner: nil)
 This uses the factory methods shown above.
 
 ```swift
-let contract = NSBundle.mainBundle().fhir_bundledResource("Contract") as? Contract
+let contract = try NSBundle.mainBundle().fhir_bundledResource("Contract")
 ```
 
 #### REST API
@@ -91,6 +84,8 @@ encounter.update() { error in
 }
 ```
 
+TODO: `PATCH` operation
+
 #### delete
 
 ```swift
@@ -99,7 +94,6 @@ encounter.delete() { error in
     // check error
 }
 ```
-
 
 #### history
 
