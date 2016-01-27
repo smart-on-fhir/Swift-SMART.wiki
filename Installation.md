@@ -6,11 +6,11 @@ It is also [available as CocoaPod](https://cocoapods.org/pods/SMART).
 Using Terminal.app, navigate to your project directory and execute:
 
 ```sh
-$ git clone --recursive https://github.com/smart-on-fhir/Swift-SMART
+$ git clone --recursive https://github.com/smart-on-fhir/Swift-SMART.git
 ```
 
-This will download the latest codebase and all dependencies of the _master_branch.
-To use a different branch, e.g. the develop branch, add `-b develop` to the clone command or checkout the appropriate branch after cloning.
+This will download the latest codebase and all dependencies of the _master_ branch.
+To use a different branch, e.g. the _develop_ branch, add `-b develop` to the clone command or checkout the appropriate branch after cloning.
 Once this process completes open your app project in Xcode and add `SwiftSMART.xcodeproj`:
 
 ![Adding to Xcode](assets/step-adding.png)
