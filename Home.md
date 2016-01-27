@@ -18,18 +18,18 @@ Other Resources
 - [Technical Documentation][docs] of classes, properties and methods
 - [Medication List][sample] sample app
 - [SMART on FHIR][smart] API documentation
-- [FHIR][] `DSTU 2` ballot version
+- [FHIR][] documentation
 
 [docs]: http://docs.smarthealthit.org/Swift-SMART/
 [sample]: https://github.com/smart-on-fhir/SoF-MedList
 [smart]: http://docs.smarthealthit.org
-[fhir]: http://hl7.org/fhir/2015May/index.html
+[fhir]: http://hl7.org/fhir/
 
 
 QuickStart
 ----------
 
-To get you off the ground quickly, here's how you instantiate a _Client_ handle, have the user login and select a patient, then fetch that patient's _MedicationPrescription_ resources:
+To get you off the ground quickly, here's how you instantiate a _Client_ handle, have the user login and select a patient, then fetch that patient's _MedicationOrder_ resources:
 
 ```swift
 import SMART
@@ -38,7 +38,7 @@ import SMART
 let smart = Client(
     baseURL: "https://fhir-api-dstu2.smarthealthit.org",
     settings: [
-        "client_id": "my_mobile_app",
+        //"client_id": "my_mobile_app",       // if you have one
         "redirect": "smartapp://callback",    // must be registered
     ]
 )
