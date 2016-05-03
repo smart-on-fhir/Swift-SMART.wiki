@@ -104,10 +104,26 @@ TBD
 
 #### create
 
+The `create` method will issue a `create` call, issuing a POST with the resource's contents to the server.
+It will add the `Prefer` header with `return=minimal` and will ignore body content if the server still returns it.
+The resource's `id` and `meta` will be updated with data found in response headers.
+
 ```swift
 let order = MedicationOrder(...)
 order.create(server: smart.server) { error in
     // check error
+}
+```
+
+The `createAndReturn` method also issues a `create` call, a POST with the resource's contents.
+It will add the `Prefer` header with `return=representation` and will, should the server ignore that request, issue a `read` to retrieve resource data before calling the callback.
+
+
+```swift
+let order = MedicationOrder(...)
+order.createAndReturn(server: smart.server) { error in
+    // check error
+    // resource has been populated with data fresh from the server
 }
 ```
 
